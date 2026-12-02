@@ -1,0 +1,9 @@
+.venv/
+.private/
+.tmp/
+__pycache__/
+*.pyc
+.uv-cache/
+lean/.lake/
+runs/local-*/
+

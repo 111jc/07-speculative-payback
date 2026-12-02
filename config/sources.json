@@ -1,0 +1,99 @@
+{
+  "cpython": "4f8bb3947cfbc20f970ff9d9531e1132a9e95396",
+  "dev": {
+    "pg": [
+      15562,
+      22424,
+      37328,
+      7412
+    ],
+    "py": [
+      "tutorial/controlflow",
+      "howto/argparse",
+      "tutorial/appetite",
+      "howto/logging"
+    ]
+  },
+  "cal": {
+    "pg": [
+      25646,
+      26239,
+      30312,
+      41603
+    ],
+    "py": [
+      "tutorial/classes",
+      "howto/sorting",
+      "tutorial/venv",
+      "howto/unicode"
+    ]
+  },
+  "test": {
+    "pg": [
+      28988,
+      30981,
+      31065,
+      33756,
+      34467,
+      35205,
+      37006,
+      37443,
+      45888,
+      47068,
+      48693,
+      49078,
+      49529,
+      50287,
+      53345,
+      58553
+    ],
+    "py": [
+      "tutorial/datastructures",
+      "howto/sockets",
+      "tutorial/errors",
+      "howto/functional",
+      "tutorial/inputoutput",
+      "howto/regex",
+      "tutorial/modules",
+      "howto/urllib2",
+      "tutorial/stdlib",
+      "howto/descriptor",
+      "tutorial/stdlib2",
+      "howto/ipaddress",
+      "tutorial/introduction",
+      "howto/enum",
+      "tutorial/floatingpoint",
+      "howto/logging-cookbook"
+    ]
+  },
+  "extra_cal": {
+    "pg": [
+      58598,
+      5956,
+      9315,
+      55339,
+      56410,
+      54537,
+      44557,
+      51410,
+      31974,
+      30754,
+      26618,
+      10356
+    ],
+    "py": [
+      "tutorial/interpreter",
+      "howto/annotations",
+      "tutorial/whatnow",
+      "howto/free-threading-python",
+      "tutorial/appendix",
+      "howto/curses",
+      "howto/clinic",
+      "howto/isolating-extensions",
+      "howto/instrumentation",
+      "howto/perf_profiling",
+      "howto/gdb_helpers",
+      "howto/timerfd"
+    ]
+  }
+}

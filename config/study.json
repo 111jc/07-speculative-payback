@@ -1,0 +1,48 @@
+{
+  "seed": 71202,
+  "context_lengths": [
+    32,
+    128
+  ],
+  "output_caps": [
+    8,
+    24
+  ],
+  "ks": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "thresholds": [
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "prior_requests": 4,
+  "dev_prompts": 8,
+  "cal_prompts": 8,
+  "test_prompts": 32,
+  "grid": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "block_size": 4,
+  "device": "cpu",
+  "dtype": "float32",
+  "torch_threads": 4,
+  "interop_threads": 1,
+  "load_workers": 2,
+  "primary": "kv",
+  "sensitivity": [
+    "recompute",
+    "contended"
+  ],
+  "sensitivity_count": 8,
+  "bootstrap": 20000
+}

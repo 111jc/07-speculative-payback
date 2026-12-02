@@ -88,7 +88,7 @@
       "howto/free-threading-python",
       "tutorial/appendix",
       "howto/curses",
-      "howto/clinic",
+      "howto/mro",
       "howto/isolating-extensions",
       "howto/instrumentation",
       "howto/perf_profiling",

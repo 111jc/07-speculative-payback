@@ -1,0 +1,6 @@
+name = "specpay"
+version = "0.1.0"
+defaultTargets = ["Payback"]
+
+[[lean_lib]]
+name = "Payback"

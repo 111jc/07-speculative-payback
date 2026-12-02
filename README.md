@@ -4,6 +4,10 @@
 
 [论文初稿](PAPER.md) · [预注册](PREREGISTRATION.md) · [最近工作对照](RELATED_WORK.md) · [Lean 定理](PROOF.md) · [数据与许可](DATA_AND_LICENSES.md)
 
+**这台 CPU 在 8、16、24、32 条请求处均未回本。** 完成 32 条请求时，含一次费用的收缩表为 594.25 秒，纯目标贪心为 141.81 秒，差 +452.44 秒（配对文档、四点同时 95% 区间 +431.26 至 +472.66 秒）。收缩表的纯服务时间为 108.60 秒，低于纯目标的 139.28 秒。它为 8 条提示的 40 次回放、预热和拟合支付了 485.65 秒。普通表和收缩表均为短、长输入选出 k=1、4。[主曲线原始数值](results/curve.csv) · [费用分解](results/costs.csv)
+
+三种条件共 336 次 FP32 计时请求，与纯目标输出逐 token 及终止原因一致。另测的 64 个真实前缀位置中，BF16 的逐步和块状前向有一处给出不同的 argmax，两者各自的最大值均唯一。[实际数值分歧](evidence/precision_disagreements.csv)
+
 ## 最小复现
 
 在仓库根目录执行下列一条命令。它使用 uv 和 Python 3.13，从随仓库发布的原始日志重算所有统计表和两幅图，无需下载模型。精确解释器版本和依赖分别见 .python-version 与 uv.lock。
@@ -23,9 +27,9 @@ uv run --frozen python scripts/reproduce.py run --out runs/local-replication
 uv run --frozen python scripts/reproduce.py run --cal 32 --out runs/local-cal32
 ```
 
-本机使用 Windows x64、四个 PyTorch 算子线程、一个 inter-op 线程、eager FP32、batch=1。预装 CUDA 后端且能运行锁定依赖的机器可加 `--device cuda`。CUDA 的计时在边界同步；施压变体的两个工作进程始终占用 CPU，因此 CUDA 复跑时它代表主机侧负载。模型、原始语料和环境各存于被 Git 忽略的目录。源文档仅需首次下载，后续重跑先比对固定清单。每个规模独立拟合设备策略。
+本机使用 Windows x64、四个 PyTorch 算子线程、一个 inter-op 线程、eager FP32、batch=1。预装 CUDA 后端且能运行锁定依赖的机器可加 `--device cuda`。CUDA 的计时在边界同步。施压变体的两个工作进程始终占用 CPU，因此 CUDA 复跑时它代表主机侧负载。模型、原始语料和环境各存于被 Git 忽略的目录。源文档仅需首次下载，后续重跑先比对固定清单。每个规模独立拟合设备策略。
 
-另备有 [长服务量协议](protocols/volume512.md)。该协议实际逐条服务 512 次，按 32 个独立文档聚类。它用于检验超出主研究上界的回本区间，需先在同一物理设备产生完整基础运行，并保持相同后端及线程设置。
+另备有 [长服务量协议](protocols/volume512.md)。执行时逐条服务 512 次，按 32 个独立文档聚类。当前已核验运行清单；本稿的实际服务量上界为 32 条。长协议需先在同一物理设备产生完整基础运行，并保持相同后端及线程设置。
 
 ```sh
 python scripts/volume.py --plan-only
@@ -41,7 +45,7 @@ uv run --frozen python scripts/reproduce.py check
 ```
 
 - 本地 Git 的预注册提交为 `51b0311`。输入与计时代码冻结在 `1b1bf5e`。文档准备阶段的一处源文件替换记在 [运行记录](AMENDMENTS.md)。
-- [模型锁](data/models.lock.json) 与 [文档清单](data/split.jsonl) 记录修订、文件和提示散列、分配与长度；[设备记录](evidence/hardware.json) 与 [运行环境](runs/ryzen8845hs/environment.json) 记录物理设备、后端和实验代码散列。
+- [模型锁](data/models.lock.json) 与 [文档清单](data/split.jsonl) 记录修订、文件和提示散列、分配与长度。[设备记录](evidence/hardware.json) 与 [运行环境](runs/ryzen8845hs/environment.json) 记录物理设备、后端和实验代码散列。
 - [原始运行](runs/ryzen8845hs) 可按 doc、condition、method、block 回查到逐请求与逐轮证据。[日志字段](LOG_FORMAT.md) 给出每项单位和计时边界。
 - [定理源码](lean/Payback.lean)、[Lake 日志](evidence/lake-build.txt)、[公理清单](evidence/axioms.txt)、[真实后端精度审计](evidence/precision_summary.json) 分别覆盖抽象语义与浮点行为。
 - 运行 `python scripts/verify_release.py` 可校验随仓库交付的文件及主运行指纹。新跑的复现实验请放在 runs/local-* 中。研究代码和新写文字使用 MIT。各模型、语料及依赖的授权见 [许可说明](DATA_AND_LICENSES.md)。

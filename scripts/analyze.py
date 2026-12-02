@@ -96,17 +96,21 @@ def figures(out, curve, strata, grid):
                          "axes.grid":True,"grid.alpha":.2,"axes.axisbelow":True,"figure.dpi":150})
     fig, (ax,bx) = plt.subplots(1,2,figsize=(10,4.2),layout="constrained")
     for m in LABEL:
-        rows=[r for r in curve if r["method"]==m]
+        rows=[r for r in curve if r["method"]==m and r["eligible"]]
+        if not rows:
+            continue
         xs=[r["n"] for r in rows]
         ls="--" if m.endswith("_local") else "-"
         ax.plot([0]+xs,[rows[0]["method_setup_s"]]+[r["method_s"] for r in rows],
                 color=COLORS[m],linestyle=ls,marker=".",label=LABEL[m])
-    rows=[r for r in curve if r["method"]=="shrink"]
+    rows=[r for r in curve if r["method"]=="shrink" and r["eligible"]]
     xs=[r["n"] for r in rows]
     bx.fill_between(xs,[r["lo_s"] for r in rows],[r["hi_s"] for r in rows],color=COLORS["shrink"],alpha=.19,
                     label="Simultaneous 95% interval")
     bx.plot(xs,[r["delta_s"] for r in rows],color=COLORS["shrink"],marker="o",label="Shrinkage minus greedy")
     bx.axhline(0,color="#252a34",lw=1)
+    if not rows:
+        bx.text(.5,.6,"Token equivalence check failed",transform=bx.transAxes,ha="center")
     for a in (ax,bx):
         a.set_xlabel("Completed requests")
         a.set_xticks([0]+grid if a is ax else grid)
@@ -120,7 +124,9 @@ def figures(out, curve, strata, grid):
     fig,axes=plt.subplots(2,2,figsize=(8.5,5.7),layout="constrained",sharey=True)
     specs=[("context",32),("context",128),("cap",8),("cap",24)]
     for a,(key,val) in zip(axes.flat,specs):
-        rows=[r for r in strata if r["field"]==key and r["value"]==val]
+        rows=[r for r in strata if r["field"]==key and r["value"]==val and r["eligible"]]
+        if not rows:
+            a.text(.5,.6,"Token equivalence check failed",transform=a.transAxes,ha="center")
         xs=[r["n"] for r in rows]
         a.fill_between(xs,[r["lo_s"] for r in rows],[r["hi_s"] for r in rows],color="#a43153",alpha=.2)
         a.plot(xs,[r["delta_s"] for r in rows],color="#a43153",marker=".")

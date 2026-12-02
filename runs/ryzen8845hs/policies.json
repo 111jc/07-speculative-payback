@@ -1,0 +1,486 @@
+{
+  "fixed_dev": {
+    "choices": {
+      "all": 0
+    },
+    "estimates": [
+      {
+        "context": "all",
+        "candidate": 0,
+        "requests": 8,
+        "rounds": 128,
+        "tokens": 128,
+        "ns": 86645103100,
+        "tokens_per_round": 1.0,
+        "ms_per_round": 676.91486796875,
+        "score_tps": 1.4772906421759455
+      },
+      {
+        "context": "all",
+        "candidate": 1,
+        "requests": 8,
+        "rounds": 85,
+        "tokens": 128,
+        "ns": 121930140700,
+        "tokens_per_round": 1.5058823529411764,
+        "ms_per_round": 1434.4722435294118,
+        "score_tps": 1.0497814507975878
+      },
+      {
+        "context": "all",
+        "candidate": 2,
+        "requests": 8,
+        "rounds": 72,
+        "tokens": 128,
+        "ns": 117697006000,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 1634.6806388888888,
+        "score_tps": 1.087538284533763
+      },
+      {
+        "context": "all",
+        "candidate": 4,
+        "requests": 8,
+        "rounds": 62,
+        "tokens": 128,
+        "ns": 114950868800,
+        "tokens_per_round": 2.064516129032258,
+        "ms_per_round": 1854.046270967742,
+        "score_tps": 1.1135192046499782
+      },
+      {
+        "context": "all",
+        "candidate": 8,
+        "requests": 8,
+        "rounds": 60,
+        "tokens": 128,
+        "ns": 130307270500,
+        "tokens_per_round": 2.1333333333333333,
+        "ms_per_round": 2171.7878416666663,
+        "score_tps": 0.9822936165330851
+      }
+    ]
+  },
+  "confidence_dev": {
+    "choices": {
+      "all": 0.3
+    },
+    "estimates": [
+      {
+        "context": "all",
+        "candidate": 0.2,
+        "requests": 8,
+        "rounds": 62,
+        "tokens": 128,
+        "ns": 186226667300,
+        "tokens_per_round": 2.064516129032258,
+        "ms_per_round": 3003.6559241935483,
+        "score_tps": 0.6873344288216234
+      },
+      {
+        "context": "all",
+        "candidate": 0.3,
+        "requests": 8,
+        "rounds": 65,
+        "tokens": 128,
+        "ns": 125838119200,
+        "tokens_per_round": 1.9692307692307693,
+        "ms_per_round": 1935.9710646153846,
+        "score_tps": 1.0171798562609158
+      },
+      {
+        "context": "all",
+        "candidate": 0.4,
+        "requests": 8,
+        "rounds": 71,
+        "tokens": 128,
+        "ns": 153825822000,
+        "tokens_per_round": 1.8028169014084507,
+        "ms_per_round": 2166.5608732394367,
+        "score_tps": 0.8321099691571939
+      },
+      {
+        "context": "all",
+        "candidate": 0.6,
+        "requests": 8,
+        "rounds": 73,
+        "tokens": 128,
+        "ns": 176219456900,
+        "tokens_per_round": 1.7534246575342465,
+        "ms_per_round": 2413.9651630136987,
+        "score_tps": 0.726367009930332
+      },
+      {
+        "context": "all",
+        "candidate": 0.8,
+        "requests": 8,
+        "rounds": 78,
+        "tokens": 128,
+        "ns": 169144696900,
+        "tokens_per_round": 1.641025641025641,
+        "ms_per_round": 2168.5217551282053,
+        "score_tps": 0.7567485256465052
+      }
+    ]
+  },
+  "lookup": {
+    "choices": {
+      "32": 1,
+      "128": 4
+    },
+    "estimates": [
+      {
+        "context": 32,
+        "candidate": 0,
+        "requests": 4,
+        "rounds": 64,
+        "tokens": 64,
+        "ns": 45597063400,
+        "tokens_per_round": 1.0,
+        "ms_per_round": 712.454115625,
+        "score_tps": 1.4035991624846613
+      },
+      {
+        "context": 32,
+        "candidate": 1,
+        "requests": 4,
+        "rounds": 45,
+        "tokens": 64,
+        "ns": 32634272800,
+        "tokens_per_round": 1.4222222222222223,
+        "ms_per_round": 725.2060622222222,
+        "score_tps": 1.9611284244703624
+      },
+      {
+        "context": 32,
+        "candidate": 2,
+        "requests": 4,
+        "rounds": 40,
+        "tokens": 64,
+        "ns": 41333743200,
+        "tokens_per_round": 1.6,
+        "ms_per_round": 1033.34358,
+        "score_tps": 1.5483717429202009
+      },
+      {
+        "context": 32,
+        "candidate": 4,
+        "requests": 4,
+        "rounds": 36,
+        "tokens": 64,
+        "ns": 45002715800,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 1250.0754388888888,
+        "score_tps": 1.4221363947106498
+      },
+      {
+        "context": 32,
+        "candidate": 8,
+        "requests": 4,
+        "rounds": 36,
+        "tokens": 64,
+        "ns": 78769203900,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 2188.0334416666665,
+        "score_tps": 0.8125002771546356
+      },
+      {
+        "context": 128,
+        "candidate": 0,
+        "requests": 4,
+        "rounds": 64,
+        "tokens": 64,
+        "ns": 33692548600,
+        "tokens_per_round": 1.0,
+        "ms_per_round": 526.446071875,
+        "score_tps": 1.8995297969237033
+      },
+      {
+        "context": 128,
+        "candidate": 1,
+        "requests": 4,
+        "rounds": 39,
+        "tokens": 64,
+        "ns": 46140019500,
+        "tokens_per_round": 1.641025641025641,
+        "ms_per_round": 1183.0774230769232,
+        "score_tps": 1.3870822052860208
+      },
+      {
+        "context": 128,
+        "candidate": 2,
+        "requests": 4,
+        "rounds": 32,
+        "tokens": 64,
+        "ns": 42727756400,
+        "tokens_per_round": 2.0,
+        "ms_per_round": 1335.2423875,
+        "score_tps": 1.497855384702577
+      },
+      {
+        "context": 128,
+        "candidate": 4,
+        "requests": 4,
+        "rounds": 28,
+        "tokens": 64,
+        "ns": 31975534600,
+        "tokens_per_round": 2.2857142857142856,
+        "ms_per_round": 1141.9833785714286,
+        "score_tps": 2.0015302574487683
+      },
+      {
+        "context": 128,
+        "candidate": 8,
+        "requests": 4,
+        "rounds": 23,
+        "tokens": 64,
+        "ns": 33325170000,
+        "tokens_per_round": 2.782608695652174,
+        "ms_per_round": 1448.9204347826087,
+        "score_tps": 1.9204703231821474
+      }
+    ]
+  },
+  "shrink": {
+    "choices": {
+      "32": 1,
+      "128": 4
+    },
+    "estimates": [
+      {
+        "context": 32,
+        "candidate": 0,
+        "requests": 4,
+        "rounds": 64,
+        "tokens": 64,
+        "ns": 45597063400,
+        "tokens_per_round": 1.0,
+        "ms_per_round": 712.454115625,
+        "score_tps": 1.5016094895732073
+      },
+      {
+        "context": 32,
+        "candidate": 1,
+        "requests": 4,
+        "rounds": 45,
+        "tokens": 64,
+        "ns": 32634272800,
+        "tokens_per_round": 1.4222222222222223,
+        "ms_per_round": 725.2060622222222,
+        "score_tps": 1.7772490720970446
+      },
+      {
+        "context": 32,
+        "candidate": 2,
+        "requests": 4,
+        "rounds": 40,
+        "tokens": 64,
+        "ns": 41333743200,
+        "tokens_per_round": 1.6,
+        "ms_per_round": 1033.34358,
+        "score_tps": 1.5354258796967672
+      },
+      {
+        "context": 32,
+        "candidate": 4,
+        "requests": 4,
+        "rounds": 36,
+        "tokens": 64,
+        "ns": 45002715800,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 1250.0754388888888,
+        "score_tps": 1.5330839333151127
+      },
+      {
+        "context": 32,
+        "candidate": 8,
+        "requests": 4,
+        "rounds": 36,
+        "tokens": 64,
+        "ns": 78769203900,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 2188.0334416666665,
+        "score_tps": 0.9494394501512499
+      },
+      {
+        "context": 128,
+        "candidate": 0,
+        "requests": 4,
+        "rounds": 64,
+        "tokens": 64,
+        "ns": 33692548600,
+        "tokens_per_round": 1.0,
+        "ms_per_round": 526.446071875,
+        "score_tps": 1.7453588379093237
+      },
+      {
+        "context": 128,
+        "candidate": 1,
+        "requests": 4,
+        "rounds": 39,
+        "tokens": 64,
+        "ns": 46140019500,
+        "tokens_per_round": 1.641025641025641,
+        "ms_per_round": 1183.0774230769232,
+        "score_tps": 1.4966005131493563
+      },
+      {
+        "context": 128,
+        "candidate": 2,
+        "requests": 4,
+        "rounds": 32,
+        "tokens": 64,
+        "ns": 42727756400,
+        "tokens_per_round": 2.0,
+        "ms_per_round": 1335.2423875,
+        "score_tps": 1.5101729105272976
+      },
+      {
+        "context": 128,
+        "candidate": 4,
+        "requests": 4,
+        "rounds": 28,
+        "tokens": 64,
+        "ns": 31975534600,
+        "tokens_per_round": 2.2857142857142856,
+        "ms_per_round": 1141.9833785714286,
+        "score_tps": 1.8165134176948088
+      },
+      {
+        "context": 128,
+        "candidate": 8,
+        "requests": 4,
+        "rounds": 23,
+        "tokens": 64,
+        "ns": 33325170000,
+        "tokens_per_round": 2.782608695652174,
+        "ms_per_round": 1448.9204347826087,
+        "score_tps": 1.4322101863287606
+      }
+    ]
+  },
+  "fixed_local": {
+    "choices": {
+      "all": 4
+    },
+    "estimates": [
+      {
+        "context": "all",
+        "candidate": 0,
+        "requests": 8,
+        "rounds": 128,
+        "tokens": 128,
+        "ns": 79289612000,
+        "tokens_per_round": 1.0,
+        "ms_per_round": 619.45009375,
+        "score_tps": 1.6143350531214606
+      },
+      {
+        "context": "all",
+        "candidate": 1,
+        "requests": 8,
+        "rounds": 84,
+        "tokens": 128,
+        "ns": 78774292300,
+        "tokens_per_round": 1.5238095238095237,
+        "ms_per_round": 937.789194047619,
+        "score_tps": 1.6248955879226603
+      },
+      {
+        "context": "all",
+        "candidate": 2,
+        "requests": 8,
+        "rounds": 72,
+        "tokens": 128,
+        "ns": 84061499600,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 1167.5208277777776,
+        "score_tps": 1.5226947010114962
+      },
+      {
+        "context": "all",
+        "candidate": 4,
+        "requests": 8,
+        "rounds": 64,
+        "tokens": 128,
+        "ns": 76978250400,
+        "tokens_per_round": 2.0,
+        "ms_per_round": 1202.7851625,
+        "score_tps": 1.662807342786788
+      },
+      {
+        "context": "all",
+        "candidate": 8,
+        "requests": 8,
+        "rounds": 59,
+        "tokens": 128,
+        "ns": 112094373900,
+        "tokens_per_round": 2.169491525423729,
+        "ms_per_round": 1899.9046423728814,
+        "score_tps": 1.141894954640538
+      }
+    ]
+  },
+  "confidence_local": {
+    "choices": {
+      "all": 0.4
+    },
+    "estimates": [
+      {
+        "context": "all",
+        "candidate": 0.2,
+        "requests": 8,
+        "rounds": 66,
+        "tokens": 128,
+        "ns": 72333694900,
+        "tokens_per_round": 1.9393939393939394,
+        "ms_per_round": 1095.9650742424242,
+        "score_tps": 1.7695764080206
+      },
+      {
+        "context": "all",
+        "candidate": 0.3,
+        "requests": 8,
+        "rounds": 72,
+        "tokens": 128,
+        "ns": 98775149500,
+        "tokens_per_round": 1.7777777777777777,
+        "ms_per_round": 1371.8770763888888,
+        "score_tps": 1.2958725008054783
+      },
+      {
+        "context": "all",
+        "candidate": 0.4,
+        "requests": 8,
+        "rounds": 74,
+        "tokens": 128,
+        "ns": 69977575800,
+        "tokens_per_round": 1.7297297297297298,
+        "ms_per_round": 945.6429162162162,
+        "score_tps": 1.8291573913024863
+      },
+      {
+        "context": "all",
+        "candidate": 0.6,
+        "requests": 8,
+        "rounds": 78,
+        "tokens": 128,
+        "ns": 95601860500,
+        "tokens_per_round": 1.641025641025641,
+        "ms_per_round": 1225.6648782051282,
+        "score_tps": 1.338886077431516
+      },
+      {
+        "context": "all",
+        "candidate": 0.8,
+        "requests": 8,
+        "rounds": 79,
+        "tokens": 128,
+        "ns": 75067063500,
+        "tokens_per_round": 1.620253164556962,
+        "ms_per_round": 950.2159936708861,
+        "score_tps": 1.7051419628263467
+      }
+    ]
+  }
+}

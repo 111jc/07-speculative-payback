@@ -1,0 +1,9 @@
+doc,offset,comparison,left_id,right_id,left_ties,right_ties,left_margin,right_margin
+py/howto/functional,3,serial_fp32_bf16,247,273,1,1,0.04368782043457031,0.375
+py/howto/functional,4,serial_fp32_bf16,5542,747,1,1,0.3488941192626953,0.0625
+py/tutorial/inputoutput,7,bf16_serial_block,89,1344,1,1,0.625,0.0625
+pg/37006,5,serial_fp32_bf16,4455,369,1,1,0.23728084564208984,0.125
+py/tutorial/modules,1,serial_fp32_bf16,12985,1590,1,1,0.2632179260253906,1.625
+py/tutorial/modules,2,serial_fp32_bf16,15,16433,1,1,0.07841873168945312,0.375
+py/tutorial/modules,3,serial_fp32_bf16,12985,4789,1,1,0.44809532165527344,1.125
+py/tutorial/modules,7,serial_fp32_bf16,510,537,1,1,0.3619060516357422,0.25

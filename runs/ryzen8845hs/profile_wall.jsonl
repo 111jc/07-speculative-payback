@@ -1,0 +1,4 @@
+{"phase":"dev_k","warm_ns":16406755600,"profile_ns":571532065100,"requests":8,"evaluations":40,"utc":"2026-12-02T08:30:08.688979+00:00","cpu_percent":100.0,"process_rss_bytes":1657794560,"available_bytes":1529368576,"freq_mhz":3801.0}
+{"phase":"dev_confidence","warm_ns":26487289400,"profile_ns":811256506200,"requests":8,"evaluations":40,"utc":"2026-12-02T08:44:06.506140+00:00","cpu_percent":100.0,"process_rss_bytes":1663483904,"available_bytes":989163520,"freq_mhz":3801.0}
+{"phase":"cal_k","warm_ns":54450890100,"profile_ns":431199089600,"requests":8,"evaluations":40,"utc":"2026-12-02T08:52:12.165144+00:00","cpu_percent":100.0,"process_rss_bytes":1681838080,"available_bytes":4873568256,"freq_mhz":3801.0}
+{"phase":"cal_confidence","warm_ns":19513886300,"profile_ns":411756799000,"requests":8,"evaluations":40,"utc":"2026-12-02T08:59:23.440154+00:00","cpu_percent":100.0,"process_rss_bytes":1666428928,"available_bytes":10163101696,"freq_mhz":3801.0}

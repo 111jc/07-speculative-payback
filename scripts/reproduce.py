@@ -39,6 +39,8 @@ if __name__=="__main__":
     a=p.parse_args()
     if a.stage=="report":
         script("analyze.py","--run",ROOT/"runs/ryzen8845hs","--out",a.out or ROOT/"results")
+        if a.out is None:
+            script("paper_tables.py")
     elif a.stage=="check":
         script("check_small.py")
         run(sys.executable,"-m","unittest","discover","-s","tests","-v")

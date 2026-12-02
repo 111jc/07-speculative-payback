@@ -1,0 +1,22 @@
+{
+  "documents": 8,
+  "positions": 64,
+  "forced_stop_cases": 18,
+  "forced_stop_disagreements": 0,
+  "fp32_reference_diff": 0,
+  "cross_dtype_serial_flips": 7,
+  "fp32": {
+    "shape_flips": 0,
+    "serial_tied_positions": 0,
+    "block_tied_positions": 0,
+    "max_logit_abs_diff": 0.003223896026611328,
+    "min_serial_margin": 0.04368782043457031
+  },
+  "bf16": {
+    "shape_flips": 1,
+    "serial_tied_positions": 3,
+    "block_tied_positions": 3,
+    "max_logit_abs_diff": 4.7890625,
+    "min_serial_margin": 0.0
+  }
+}

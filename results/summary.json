@@ -1,0 +1,97 @@
+{
+  "grid": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "first_supported": null,
+  "first_meaningful": null,
+  "eligible": {
+    "kv": {
+      "greedy": true,
+      "fixed_dev": true,
+      "confidence_dev": true,
+      "lookup": true,
+      "shrink": true,
+      "fixed_local": true,
+      "confidence_local": true
+    },
+    "recompute": {
+      "greedy": true,
+      "fixed_dev": true,
+      "confidence_dev": true,
+      "lookup": true,
+      "shrink": true,
+      "fixed_local": true,
+      "confidence_local": true
+    },
+    "contended": {
+      "greedy": true,
+      "fixed_dev": true,
+      "confidence_dev": true,
+      "lookup": true,
+      "shrink": true,
+      "fixed_local": true,
+      "confidence_local": true
+    }
+  },
+  "small": {
+    "vocab": 3,
+    "target_functions": 27,
+    "round_checks": 48600,
+    "adaptive_generations": 4860,
+    "first_disagreement": {
+      "draft": [
+        2,
+        1
+      ],
+      "committed": [
+        1
+      ]
+    },
+    "synthetic_precision": {
+      "float64": [
+        1.0,
+        1.0000000149011612
+      ],
+      "float32": [
+        1.0,
+        1.0
+      ],
+      "winners_float64_float32": [
+        1,
+        0
+      ]
+    }
+  },
+  "synthetic_cases": 30,
+  "prechecks": 216,
+  "precheck_failures": 0,
+  "timed_requests": 336,
+  "timed_failures": 0,
+  "unmapped_generated": 0,
+  "primary_unique_eos": 0,
+  "selected": {
+    "fixed_dev": {
+      "all": 0
+    },
+    "confidence_dev": {
+      "all": 0.3
+    },
+    "lookup": {
+      "32": 1,
+      "128": 4
+    },
+    "shrink": {
+      "32": 1,
+      "128": 4
+    },
+    "fixed_local": {
+      "all": 4
+    },
+    "confidence_local": {
+      "all": 0.4
+    }
+  }
+}

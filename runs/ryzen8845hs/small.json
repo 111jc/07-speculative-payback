@@ -1,0 +1,29 @@
+{
+  "vocab": 3,
+  "target_functions": 27,
+  "round_checks": 48600,
+  "adaptive_generations": 4860,
+  "first_disagreement": {
+    "draft": [
+      2,
+      1
+    ],
+    "committed": [
+      1
+    ]
+  },
+  "synthetic_precision": {
+    "float64": [
+      1.0,
+      1.0000000149011612
+    ],
+    "float32": [
+      1.0,
+      1.0
+    ],
+    "winners_float64_float32": [
+      1,
+      0
+    ]
+  }
+}

@@ -41,10 +41,13 @@ if __name__=="__main__":
         script("analyze.py","--run",ROOT/"runs/ryzen8845hs","--out",a.out or ROOT/"results")
     elif a.stage=="check":
         script("check_small.py")
+        run(sys.executable,"-m","unittest","discover","-s","tests","-v")
         lean()
     elif a.stage=="lean":
         lean()
     else:
+        if a.device=="cuda":
+            os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
         dest=a.out or ROOT/"runs/local-replication"
         if dest.exists():
             raise SystemExit("Choose a new --out directory to preserve earlier measurements.")

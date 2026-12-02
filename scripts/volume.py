@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import random
@@ -86,6 +87,7 @@ def main():
     out=args.out
     if out is None:
         p.error("--out is required to measure a new workload")
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
     import torch
     from analyze import costs, lines, read_json
     from bench import append, dump

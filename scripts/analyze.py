@@ -150,12 +150,20 @@ def main(run,out):
     B = cfg["bootstrap"]
     out.mkdir(parents=True,exist_ok=True)
     core,curve,strata,steady,sens,devcost = [],[],[],[],[],[]
+    block_check=[]
     for n in grid:
         base = p["greedy"][:n]
         picks = draws(base,B,cfg["seed"]+n)
         for m in LABEL:
             record=compare(base,p[m][:n],c["greedy"],c[m],picks,.05/len(grid))
             curve.append(dict(n=n,method=m,eligible=good[primary]["greedy"] and good[primary][m],**record))
+        block_size=cfg["block_size"]
+        def block_totals(rows):
+            return [dict(ns=sum(r["ns"] for r in rows[i:i+block_size])) for i in range(0,len(rows),block_size)]
+        xb,yb=block_totals(base),block_totals(p["shrink"][:n])
+        block_idx=np.random.default_rng(cfg["seed"]+n).integers(0,len(xb),size=(B,len(xb)))
+        check=compare(xb,yb,c["greedy"],c["shrink"],block_idx,.05/len(grid))
+        block_check.append(dict(n=n,blocks=len(xb),eligible=good[primary]["greedy"] and good[primary]["shrink"],**check))
         for key in ("context","cap"):
             for v in sorted({r[key] for r in base}):
                 x=[r for r in base if r[key]==v]
@@ -170,9 +178,13 @@ def main(run,out):
         if m in dev:
             rec=compare(p[m],p["shrink"],c[m]+dev[m],c["shrink"],idx)
             devcost.append(dict(baseline=m,n=len(p[m]),dev_search_s=dev[m],**rec))
+    matched_sensitivity=[]
     for condition, by_method in streams.items():
         n=len(by_method["greedy"])
         idx=draws(by_method["greedy"],B,cfg["seed"]+n)
+        sensitivity_n=cfg["sensitivity_count"]
+        shared_base=by_method["greedy"][:sensitivity_n]
+        shared_idx=draws(shared_base,B,cfg["seed"]+sensitivity_n)
         for m,rows in by_method.items():
             ns=np.array([r["ns"] for r in rows])/1e9
             tokens=np.array([len(r["ids"]) for r in rows])
@@ -185,14 +197,26 @@ def main(run,out):
                                p95_s=float(p95),p95_lo=pl,p95_hi=ph))
             rec=compare(by_method["greedy"],rows,0,0,idx)
             sens.append(dict(condition=condition,method=m,n=n,eligible=good[condition]["greedy"] and good[condition][m],**rec))
+            rec=compare(shared_base,rows[:sensitivity_n],0,0,shared_idx)
+            matched_sensitivity.append(dict(condition=condition,method=m,n=sensitivity_n,
+                        eligible=good[condition]["greedy"] and good[condition][m],**rec))
     estim=[dict(method=m,**r) for m,policy in pol.items() for r in policy["estimates"]]
+    shape=[]
+    for context in cfg["context_lengths"]:
+        for cap in cfg["output_caps"]:
+            base=[r for r in p["greedy"] if r["context"]==context and r["cap"]==cap]
+            alt=[r for r in p["shrink"] if r["context"]==context and r["cap"]==cap]
+            idx=draws(base,B,cfg["seed"]+context+cap)
+            rec=compare(base,alt,c["greedy"],c["shrink"],idx)
+            shape.append(dict(context=context,cap=cap,n=len(base),eligible=good[primary]["greedy"] and good[primary]["shrink"],**rec))
     costtable=[dict(method=m,**{k:v/1e9 for k,v in q.items()},total_s=c[m],offline_dev_s=dev.get(m,0)) for m,q in cf["deployment"].items()]
     for row in costtable:
         for k in ("warm","sweep","fit"):
             row[k+"_s"]=row.pop(k+"_ns")
     for name,data in [("core",core),("curve",curve),("by_length",strata),("steady",steady),
                       ("service_contrasts",sens),("local_dev_costs",devcost),("calibration_estimates",estim),
-                      ("costs",costtable)]:
+                      ("costs",costtable),("by_shape",shape),("matched_sensitivity",matched_sensitivity),
+                      ("block_sensitivity",block_check)]:
         save_table(out,name,data)
     verdict = [r for r in curve if r["method"]=="shrink"]
     def first(metric, margin):

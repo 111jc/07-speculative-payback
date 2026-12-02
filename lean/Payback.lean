@@ -100,7 +100,26 @@ theorem finite_eq (next : List α → α) (eos : α) (policy : List α → Nat �
       rw [ih _ (remaining_lt next eos h n (policy h (n+1))) _]
       exact round_decompose next eos h (n+1) (policy h (n+1))
 
+/-- A realized run may choose each draft by any stateful or external rule.
+Only the emitted block and its remaining live budget constrain the trace. -/
+inductive LegalRun (next : List α → α) (eos : α) : List α → Nat → List α → Prop
+  | done (h : List α) : LegalRun next eos h 0 []
+  | step (h : List α) (n : Nat) (ds more : List α)
+      (rest : LegalRun next eos (h ++ (verify next eos h (n+1) ds).1)
+          (verify next eos h (n+1) ds).2 more) :
+      LegalRun next eos h (n+1) ((verify next eos h (n+1) ds).1 ++ more)
+
+theorem trace_eq {next : List α → α} {eos : α} {h output : List α}
+    {budget : Nat} (run : LegalRun next eos h budget output) :
+    output = greedy next eos h budget := by
+  induction run with
+  | done h => rfl
+  | step h n ds more rest ih =>
+    rw [ih]
+    exact round_decompose next eos h (n+1) ds
+
 #print axioms round_prefix
 #print axioms finite_eq
+#print axioms trace_eq
 
 end Payback

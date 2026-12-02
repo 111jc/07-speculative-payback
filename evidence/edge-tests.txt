@@ -1,0 +1,8 @@
+test_forced_eos_bonus_rollback_and_limit (test_edges.EdgeCases.test_forced_eos_bonus_rollback_and_limit) ... ok
+test_pooled_ratio_and_tie_rule (test_edges.EdgeCases.test_pooled_ratio_and_tie_rule) ... ok
+test_sparse_shrink_and_global_fallback (test_edges.EdgeCases.test_sparse_shrink_and_global_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.087s
+
+OK

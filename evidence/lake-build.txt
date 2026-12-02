@@ -1,4 +1,5 @@
-ℹ [2/3] Replayed Payback
-info: .\.\.\.\Payback.lean:103:0: 'Payback.round_prefix' depends on axioms: [propext]
-info: .\.\.\.\Payback.lean:104:0: 'Payback.finite_eq' depends on axioms: [propext]
+ℹ [2/3] Built Payback
+info: .\.\.\.\Payback.lean:121:0: 'Payback.round_prefix' depends on axioms: [propext]
+info: .\.\.\.\Payback.lean:122:0: 'Payback.finite_eq' depends on axioms: [propext]
+info: .\.\.\.\Payback.lean:123:0: 'Payback.trace_eq' depends on axioms: [propext]
 Build completed successfully.

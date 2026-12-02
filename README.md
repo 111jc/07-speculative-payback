@@ -1,0 +1,47 @@
+# 07 · 把设备校准成本计入投机解码收益
+
+本仓库研究一台已加载 Pythia-70M 草稿模型和 Pythia-410M 目标模型的 CPU，在只有 8 条校准请求时，按输入长度选草稿长度需要多少后续请求才能回本。32 篇独立留出文档来自 PG-19 和 CPython 英文教程。主表把一次预热、本机调参以及真实处理 8/16/24/32 条请求的墙钟相加。
+
+[论文初稿](PAPER.md) · [预注册](PREREGISTRATION.md) · [最近工作对照](RELATED_WORK.md) · [Lean 定理](PROOF.md) · [数据与许可](DATA_AND_LICENSES.md)
+
+## 最小复现
+
+在仓库根目录执行下列一条命令。它使用 uv 和 Python 3.13，从随仓库发布的原始日志重算所有统计表和两幅图，无需下载模型。精确解释器版本和依赖分别见 .python-version 与 uv.lock。
+
+```sh
+uv run --frozen python scripts/reproduce.py report
+```
+
+[核心对照](results/core.csv) · [主指标曲线](results/curve.csv) · [长度分组](results/by_length.csv) · [吞吐与 p95](results/steady.csv) · [逐候选校准统计](results/calibration_estimates.csv) · [一次成本](results/costs.csv)
+
+## 在另一台机器重做计时
+
+下列命令各自从固定上游获取缺失的权重和文档，检查 SHA-256、生成相同提示、执行差分门槛，随后做校准、计时和精度审计。生成出的报告和原始记录在新目录中。目录已存在时脚本会要求换名，以便保留历次结果。
+
+```sh
+uv run --frozen python scripts/reproduce.py run --out runs/local-replication
+uv run --frozen python scripts/reproduce.py run --cal 32 --out runs/local-cal32
+```
+
+本机使用 Windows x64、四个 PyTorch 算子线程、一个 inter-op 线程、eager FP32、batch=1。预装 CUDA 后端且能运行锁定依赖的机器可加 `--device cuda`。CUDA 的计时在边界同步；施压变体的两个工作进程始终占用 CPU，因此 CUDA 复跑时它代表主机侧负载。模型、原始语料和环境各存于被 Git 忽略的目录。源文档仅需首次下载，后续重跑先比对固定清单。每个规模独立拟合设备策略。
+
+另备有 [长服务量协议](protocols/volume512.md)。该协议实际逐条服务 512 次，按 32 个独立文档聚类。它用于检验超出主研究上界的回本区间，需先在同一物理设备产生完整基础运行，并保持相同后端及线程设置。
+
+```sh
+python scripts/volume.py --plan-only
+uv run --frozen python scripts/volume.py --source runs/local-replication --out runs/local-volume512
+```
+
+## 正确性和证据
+
+安装 elan 并允许其提供 lean/lean-toolchain 指定的 Lean 4.19.0 后，运行以下命令可重做小词表穷举、Lake 构建和公理审计。Lean 部分使用工具链自带 Std。
+
+```sh
+uv run --frozen python scripts/reproduce.py check
+```
+
+- 本地 Git 的预注册提交为 `51b0311`。输入与计时代码冻结在 `1b1bf5e`。文档准备阶段的一处源文件替换记在 [运行记录](AMENDMENTS.md)。
+- [模型锁](data/models.lock.json) 与 [文档清单](data/split.jsonl) 记录修订、文件和提示散列、分配与长度；[设备记录](evidence/hardware.json) 与 [运行环境](runs/ryzen8845hs/environment.json) 记录物理设备、后端和实验代码散列。
+- [原始运行](runs/ryzen8845hs) 可按 doc、condition、method、block 回查到逐请求与逐轮证据。[日志字段](LOG_FORMAT.md) 给出每项单位和计时边界。
+- [定理源码](lean/Payback.lean)、[Lake 日志](evidence/lake-build.txt)、[公理清单](evidence/axioms.txt)、[真实后端精度审计](evidence/precision_summary.json) 分别覆盖抽象语义与浮点行为。
+- 运行 `python scripts/verify_release.py` 可校验随仓库交付的文件及主运行指纹。新跑的复现实验请放在 runs/local-* 中。研究代码和新写文字使用 MIT。各模型、语料及依赖的授权见 [许可说明](DATA_AND_LICENSES.md)。

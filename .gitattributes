@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+data/models.lock.json text eol=crlf
+evidence/hardware.json text eol=crlf
+evidence/axioms.txt text eol=crlf
+evidence/lake-build.txt text eol=crlf

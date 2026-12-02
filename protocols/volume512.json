@@ -1,0 +1,19 @@
+{
+  "seed": 71512,
+  "epochs": 16,
+  "documents_per_epoch": 32,
+  "grid": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "methods": [
+    "greedy",
+    "shrink",
+    "fixed_dev"
+  ],
+  "block": 4,
+  "bootstrap": 20000
+}

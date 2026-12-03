@@ -1,0 +1,45 @@
+{
+  "vocab": 3,
+  "target_functions": 27,
+  "round_checks": 48600,
+  "adaptive_generations": 4860,
+  "first_disagreement": {
+    "draft": [
+      2,
+      1
+    ],
+    "committed": [
+      1
+    ]
+  },
+  "synthetic_precision": {
+    "float64": [
+      1.0,
+      1.0000000149011612
+    ],
+    "float32": [
+      1.0,
+      1.0
+    ],
+    "winners_float64_float32": [
+      1,
+      0
+    ]
+  }
+}
+test_forced_eos_bonus_rollback_and_limit (test_edges.EdgeCases.test_forced_eos_bonus_rollback_and_limit) ... ok
+test_pooled_ratio_and_tie_rule (test_edges.EdgeCases.test_pooled_ratio_and_tie_rule) ... ok
+test_sparse_shrink_and_global_fallback (test_edges.EdgeCases.test_sparse_shrink_and_global_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.057s
+
+OK
+ℹ [2/3] Replayed Payback
+info: .\.\.\.\Payback.lean:121:0: 'Payback.round_prefix' depends on axioms: [propext]
+info: .\.\.\.\Payback.lean:122:0: 'Payback.finite_eq' depends on axioms: [propext]
+info: .\.\.\.\Payback.lean:123:0: 'Payback.trace_eq' depends on axioms: [propext]
+Build completed successfully.
+'Payback.round_prefix' depends on axioms: [propext]
+'Payback.finite_eq' depends on axioms: [propext]
+'Payback.trace_eq' depends on axioms: [propext]

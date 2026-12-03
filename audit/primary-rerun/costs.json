@@ -1,0 +1,51 @@
+{
+  "deployment": {
+    "lookup": {
+      "warm_ns": 7623419000,
+      "sweep_ns": 383820974400,
+      "fit_ns": 2351400
+    },
+    "shrink": {
+      "warm_ns": 7623419000,
+      "sweep_ns": 383820974400,
+      "fit_ns": 667900
+    },
+    "fixed_local": {
+      "warm_ns": 7623419000,
+      "sweep_ns": 383820974400,
+      "fit_ns": 125600
+    },
+    "confidence_local": {
+      "warm_ns": 15765753800,
+      "sweep_ns": 160795209800,
+      "fit_ns": 76900
+    },
+    "greedy": {
+      "warm_ns": 2675742200,
+      "sweep_ns": 0,
+      "fit_ns": 0
+    },
+    "fixed_dev": {
+      "warm_ns": 1631225400,
+      "sweep_ns": 0,
+      "fit_ns": 0
+    },
+    "confidence_dev": {
+      "warm_ns": 1006365300,
+      "sweep_ns": 0,
+      "fit_ns": 0
+    }
+  },
+  "development": {
+    "fixed_dev": {
+      "warm_ns": 7363411800,
+      "sweep_ns": 165213634800,
+      "fit_ns": 92000
+    },
+    "confidence_dev": {
+      "warm_ns": 4409199400,
+      "sweep_ns": 135021684100,
+      "fit_ns": 72400
+    }
+  }
+}

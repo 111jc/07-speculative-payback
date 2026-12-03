@@ -1,0 +1,134 @@
+\title{\B{\titleEN}{\titleZH}}
+\author{\IEEEauthorblockN{\B{Jiacong Liang}{梁家聪（Jiacong Liang）}}
+\IEEEauthorblockA{\B{Research report and reproducibility package}{研究报告与复现包}\enspace v1.0.0}}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+\B{Finding a device-specific draft length occupies the device before serving. We charge warm-up, profiling eight prompts at five settings, and fitting to the deployment. In the original Ryzen 7 8845HS CPU run with greedy Pythia-70M/410M, a length-indexed policy reduced the service time of 32 held-out requests from \ServiceG{} to \ServiceS{} seconds. Setup cost \SetupS{} seconds. Including setup, the policy took \TotalS{} versus \TotalG{} seconds for target-only greedy, an excess of \DeltaMain{} seconds (simultaneous 95\% interval \CIMain{}). Neither timing session showed payback at the four registered volumes. The original ordinary and shrunken tables chose the same lengths. Lean verifies the deterministic specification. All \TimedChecks{} original timed FP32 outputs and stop reasons matched the reference.}
+{在新设备上寻找草稿长度会占用设备时间。我们将预热、八条提示在五个候选上的计时和拟合计入部署。在 Ryzen 7 8845HS CPU 上，原实验对 Pythia-70M/410M 贪心解码按输入长度查表，将 32 条留出请求的服务时间从 \ServiceG{} 秒降到 \ServiceS{} 秒。一次部署费用为 \SetupS{} 秒。计入费用后总时间为 \TotalS{} 秒，纯目标贪心为 \TotalG{} 秒，多用 \DeltaMain{} 秒（同时 95\% 区间 \CIMain{}）。两次计时在四个登记服务量均未回本。原实验的普通表与收缩表选出相同草稿长度。Lean 核验了确定性规范。原实验全部 \TimedChecks{} 次 FP32 计时请求的词元和终止原因与参考一致。}
+\end{abstract}
+\begin{IEEEkeywords}
+\B{speculative decoding, calibration cost, payback, greedy inference, formal verification}
+{投机解码，校准成本，回本区间，贪心推理，形式化验证}
+\end{IEEEkeywords}
+
+\section{\B{Introduction and contributions}{引言与贡献}}
+\B{A draft model can replace several serial calls to a target model with one block verification. Whether a new deployment should search for a draft length depends both on how much service time it saves and on how many requests remain. A steady-state throughput comparison omits the first part of the deployment timeline: the search has already occupied the device before a user request arrives.}
+{草稿模型可以让目标模型一次校验多个候选，用一次调用完成数步生成。新部署是否值得搜索草稿长度，取决于每条请求可省的时间以及后续服务量。仅比较稳态吞吐会漏算用户请求到达前搜索已经占用的设备时间。}
+
+\B{We measure that cost on one physical CPU with separately held-out development, calibration and test documents. The study contributes a finite-volume accounting experiment, an equal-budget lookup ablation, and a checked bridge between the exact greedy specification and token-level tests of the floating-point implementation. Its empirical claim concerns four recorded service volumes and this serving distribution.}
+{我们在一台物理 CPU 上按源文档划分开发、校准和测试集，实测这笔费用。本文贡献包括有限服务量下的成本实验、同预算查表消融，以及将精确贪心规范与浮点实现逐词元检验对照的形式化证据。经验结论限于四个实测服务量和本研究的请求分布。}
+
+\section{\B{Related work}{相关工作}}
+\B{Leviathan et al.\ and Chen et al.\ established parallel target verification for lossless speculative decoding~\cite{leviathan,chen}. DISCO learns when to stop drafting~\cite{disco}. The public Hugging Face/Intel implementation describes a draft-confidence stopping rule~\cite{hf}. We evaluate its fixed-threshold variant in our engine. SpecDec++ trains an acceptance predictor~\cite{specdecpp}. BanditSpec explores configurations while serving~\cite{bandit}. SpecSearch profiles hardware-dependent choices of decoding strategy, length and precision~\cite{specsearch}.}
+{Leviathan 等与 Chen 等提出了无损投机解码的并行目标校验~\cite{leviathan,chen}。DISCO 学习何时停止起草~\cite{disco}。Hugging Face/Intel 的公开实现给出草稿置信度停止规则~\cite{hf}。本文在统一引擎内评测固定阈值版本。SpecDec++ 训练接受率预测头~\cite{specdecpp}。BanditSpec 在服务中探索配置~\cite{bandit}。SpecSearch 根据硬件搜索解码方式、长度与精度~\cite{specsearch}。}
+
+\B{Fona{\l} estimates the acceptance needed to reach baseline throughput on Apple Silicon~\cite{fonal}. Chordiya measures greedy agreement and backend-dependent slowdowns on a consumer laptop~\cite{chordiya}. Liang et al.\ assess whether online drafter training can repay its GPU opportunity cost~\cite{liangonline}. Our study charges a search over frozen draft lengths to a finite sequential serving workload. The contribution is a measured comparison under that accounting and a coded reproduction of its scope.}
+{Fona{\l} 在 Apple Silicon 上估计达到基线吞吐所需的接受率~\cite{fonal}。Chordiya 在消费级笔记本测量贪心一致性及因后端而异的减速~\cite{chordiya}。Liang 等评估在线草稿训练能否收回其 GPU 机会成本~\cite{liangonline}。本研究将固定草稿长度候选的搜索费用计入有限的串行服务。贡献是在此成本口径下实测对照，并提供相同范围的代码复现。}
+
+\section{\B{Method}{方法}}
+\subsection{\B{One-time charges}{一次性费用}}
+\B{For method $m$, let $W_m$ denote a synthetic deployment warm-up, $C_m$ the local candidate sweep and fit, and $S_m(N)$ the sum of its measured service windows. We register}
+{对方法 $m$，用 $W_m$ 表示部署预热，用 $C_m$ 表示本地候选搜索及拟合，用 $S_m(N)$ 表示实测服务窗口之和。登记的主指标为}
+\begin{equation}
+T_m(N)=W_m+C_m+S_m(N),\qquad N\in\{8,16,24,32\}.
+\label{eq:total}
+\end{equation}
+\B{Both weights are resident and input IDs are ready. Local searches warm up each of their five settings once. Preselected policies and greedy warm up one setting. The clock covers tensor creation, prefill, drafting, target verification, cache maintenance, host scheduling and returned tokens. Each method serves a consecutive four-request block before another method uses the device. We sum the active block windows. Weight loading, offline tokenization, disk logging, and time spent running competitors are outside this boundary.}
+{权重已驻留，输入词元已就绪。本地搜索预热全部五个候选各一次，已选策略和纯贪心预热一个设置。时钟覆盖张量创建、预填、起草、目标验证、缓存维护、主机调度及结果返回。每种方法连续处理四条请求，再交由另一方法运行。总时间累加本方法的活动块窗口。权重载入、离线分词、日志写盘和其他方法占用设备的时间在此口径之外。}
+
+\subsection{\B{Estimating a length}{估计草稿长度}}
+\B{For input bin $b$ and candidate $k$, sum all committed tokens $Y_{bk}$ and all request seconds $t_{bk}$. For that candidate, $\bar Y_k$ and $\bar t_k$ are per-request means pooled across bins. With ties broken toward the smaller candidate, choose}
+{对输入档 $b$ 和候选 $k$ 汇总实际提交数 $Y_{bk}$ 和请求秒数 $t_{bk}$。以 $\bar Y_k$ 与 $\bar t_k$ 表示该候选跨档的每请求均值。并列时选较小的候选，规则为}
+\begin{equation}
+\hat k_b=\arg\max_{k\in\{0,1,2,4,8\}}
+ \frac{Y_{bk}+\lambda\bar Y_k}{t_{bk}+\lambda\bar t_k}.
+\label{eq:select}
+\end{equation}
+\B{Ordinary lookup uses $\lambda=0$ and shrinkage uses four pseudo-requests. Both see the same 40 real replays and each deployment pays their entire elapsed cost. The input bin is fixed at request arrival. A global fixed baseline uses the same local sweep. A confidence-only baseline appends the current greedy draft token, then stops if its softmax probability falls below the threshold. The maximum lookahead is eight.}
+{普通表取 $\lambda=0$，收缩表取四个伪请求。两表共享 40 次真实回放，各部署独立计入整次耗时。请求到达时确定输入档。全局固定基线使用同一本地搜索。置信度基线追加当前贪心草稿词元，若其 softmax 概率低于阈值就停止起草。草稿上限为八。}
+
+\subsection{\B{Exact greedy semantics}{精确贪心语义}}
+\B{Both models use the lowest ID attaining the maximum logit. Verification commits the matching prefix and the target ID at the first mismatch. A fully matched draft receives one bonus target ID when space remains. EOS is included once and ends the request. On a mismatch, both caches discard the unconfirmed suffix; the next call fills the missing committed input. Empty drafts implement ordinary greedy.}
+{两模型均选取最大 logit 对应的最小 ID。验证时先提交相同前缀，再在首个分歧处发出目标词元。草稿全中且有余量时补发一个目标词元。EOS 计入一次并结束请求。分歧时两份缓存均裁去未经确认的后缀，下轮补齐已提交但尚未计算的输入。空草稿实现普通贪心。}
+
+\Needspace{7\baselineskip}
+\noindent\textbf{\B{Greedy-prefix theorem.}{贪心前缀定理。}}
+\B{Assume a token type with decidable equality, one EOS token, a finite nonnegative budget, and a deterministic next-token function on the full history that is the same in serial and block evaluation. For any finite draft, one round is a prefix of target greedy; appending the greedy suffix at the remaining live budget gives the entire original output. Every legal completed trace, including state-dependent draft choices, produces the same bounded sequence.}
+{设词元相等性可判定，EOS 固定，生成预算为有限自然数。目标是完整历史上的确定下一词元函数，且在逐步和块状调用中相同。对任何有限草稿，一轮提交是目标贪心序列的前缀，接上剩余有效预算下的贪心后缀即得到原输出。对每条合法完成的轨迹，即使每次起草依赖外部状态，有限输出也完全相同。}
+
+\B{The proof follows induction on the budget for one round. A mismatch and an empty draft each commit one target token. A match reduces the budget; EOS clears it. Strict decrease gives finite generation. The Lean declarations are \id{round\_prefix}, \id{finite\_eq} and \id{trace\_eq}. Each depends only on the built-in propositional extensionality axiom. The theorem assumes consistent target predictions; the tensor implementation is tested separately.}
+{一轮证明对预算归纳。分歧与空草稿均提交一个目标词元，匹配时递减预算，EOS 将剩余有效预算清零。严格下降给出完整生成的有限性。Lean 声明为 \id{round\_prefix}、\id{finite\_eq} 和 \id{trace\_eq}，公理依赖均仅有内建的命题外延性。定理假设目标预测一致，张量实现另做检验。}
+
+\section{\B{Experimental design}{实验设置}}
+\B{We use the non-deduplicated Pythia-70M drafter and Pythia-410M target~\cite{pythia}, Windows, eager FP32, batch one, four intra-op threads and one inter-op thread. We checked the complete token-to-ID map (\VocabN{} tokens), special IDs and the output head (\HeadN{} columns). BOS, EOS and UNK use ID 0. The base model has no padding ID.}
+{采用非去重版 Pythia-70M 草稿与 Pythia-410M 目标模型~\cite{pythia}，Windows、eager FP32、单请求、四个算子内线程和一个算子间线程。已逐项核对完整词元映射（\VocabN{} 个）、特殊 ID 与输出头（\HeadN{} 列）。BOS、EOS、UNK 共用 ID 0，模型未设填充 ID。}
+
+\B{There are eight development, eight calibration and 32 test source documents. Each test block of eight covers both domains, both input lengths (32/128) and both output caps (8/24) exactly once. Each document contributes one contiguous prompt. PG-19 English books~\cite{pg} and CPython tutorial/HOWTO files~\cite{cpy} are disjoint across study splits. These public texts approximate a service mix. Model pretraining exposure is unknown. Offline fixed length and confidence use five candidates each on the same development material. Their cached configurations pay only deployment warm-up in the primary accounting. We also report the cost of doing that development search on this CPU.}
+{开发、校准、测试分别使用八、八、32 个源文档。测试序列每八条覆盖两个领域、两个输入长度（32/128）及两个输出上限（8/24）的所有组合各一次。每个文档只提供一个连续提示。PG-19 英文书~\cite{pg} 与 CPython 教程/HOWTO 文件~\cite{cpy} 在研究划分间互斥。这些公开文本用于近似服务混合，模型的预训练暴露未知。开发固定长度与置信度在同一开发材料上各试五个候选。主口径按复用已有开发配置，仅计部署预热，另报在本机支付开发搜索费用的结果。}
+
+\B{Methods rotate by block. The primary condition uses KV caching under the machine's prevailing load. The first eight test documents are also replayed with full recomputation or with caching and two additional CPU workers, using the frozen primary policies. The timetable separates these conditions. The registered smallest meaningful saving is 5\%; tolerated token or stop-reason error is zero. For each $N$, 20,000 paired document bootstrap draws resample within each domain, keeping costs and policies fixed. The four grid points use two-sided Bonferroni percentile limits with tail probability $0.05/(2\cdot4)$. Payback first obtains support when the upper bound of $T_{\rm shrink}-T_{\rm greedy}$ is negative. Other intervals are pointwise unless specified.}
+{方法次序按块轮换。主要条件开启 KV 缓存，承受机器当时的自然负载。前八篇还分别在完整重算、开启缓存并增加两个 CPU 工作进程的条件下复测，沿用主要条件的策略。三种条件按时段执行。预定最小有意义节省为 5\%，词元与终止原因允许误差为零。每个 $N$ 按领域对文档配对重采样 20,000 次，固定该次策略与费用。四个网格点的双侧 Bonferroni 百分位区间取尾概率 $0.05/(2\cdot4)$。当 $T_{\rm shrink}-T_{\rm greedy}$ 的上界首次低于零时，回本获得支持。其他区间在未特别标注时均为点态区间。}
+
+\section{\B{Results and discussion}{结果与讨论}}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{../results/payback.png}
+\caption{\B{Recorded cumulative seconds, including one setup (left), and the paired excess for shrinkage over greedy with simultaneous 95\% intervals (right). Positive values mean a slower deployment.}
+{含一次部署费用的实测累计秒数（左），以及收缩表相对纯贪心多用的时间和同时 95\% 区间（右）。正值表示部署总耗时增加。}}
+\label{fig:grid}
+\end{figure*}
+\B{The registered workload contains \OutputN{} generated tokens. At $N=32$, the service-only difference is \ServiceDiff{} s (pointwise 95\% interval \ServiceCI{}). The local table paid \CalWarm{} s to warm up and \CalSweep{} s to search. Setup alone exceeded the entire greedy workload by \ExcessSetup{} s. All four cumulative differences are positive (Fig.~\ref{fig:grid} and Table~\ref{tab:grid}). Resampling eight whole four-request blocks instead gives \BlockCI{} s at the endpoint.}
+{登记工作负载共生成 \OutputN{} 个词元。$N=32$ 时，纯服务时间差为 \ServiceDiff{} 秒（点态 95\% 区间 \ServiceCI{}）。本地表预热 \CalWarm{} 秒，搜索 \CalSweep{} 秒。一次费用已比纯贪心完成全部请求多 \ExcessSetup{} 秒。四个累计差均为正（图~\ref{fig:grid} 与表~\ref{tab:grid}）。若按八个四请求整块配对重采样，端点的同时区间为 \BlockCI{} 秒。}
+
+\begin{table}[tb]\centering
+\caption{\B{Original total wall times and simultaneous intervals in seconds.}{原实验总墙钟及同时区间，单位为秒。}}\label{tab:grid}
+\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{r r r r r}\toprule
+$N$ & \B{Greedy}{贪心}&\B{Shrink}{收缩}&$\Delta$&\B{Simul.\ 95\% CI}{同时 95\% 区间}\\\midrule
+\GridRows
+\bottomrule\end{tabular}
+\end{table}
+\begin{table*}[t]\centering
+\caption{\B{At 32 requests. Differences are shrinkage minus the named method, divided by that method's total for the percentage. Absolute difference intervals are pointwise. Throughput and request p95 exclude setup.}{32 条请求的对照。差为收缩表减表中方法，相对差以该方法总耗时为分母。差的区间为点态。吞吐与请求 p95 均扣除一次费用。}}\label{tab:core}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}\toprule
+\B{Method}{方法}&\B{Setup s}{一次费用/秒}&\B{Total s}{总耗时/秒}&$\Delta$ (\UnitS)&\B{95\% CI (s)}{95\% 区间/秒}&$\Delta$ (\%)&\B{tok/s}{词元/秒}&p95 (\UnitS)\\\midrule
+\CoreRows
+\bottomrule\end{tabular}
+\end{table*}
+
+\B{The raw and shrunken lookup tables both chose $k=1$ at 32 input tokens and $k=4$ at 128. Identical actions cannot identify a benefit of shrinkage in this draw. Development selected fixed $k=0$ and confidence threshold 0.3. If the development search is charged, these baselines total \DevFixedCharged{} and \DevConfCharged{} seconds, respectively. The local fixed and confidence alternatives were afforded the same eight calibration prompts and 40 evaluations each (Table~\ref{tab:core}). The development counterexample is instructive: increasing $k$ from 0 to 8 raised submissions per round from 1.00 to 2.13 but increased time for the same 128 tokens from 86.65 to 130.31 seconds.}
+{普通表与收缩表均在输入 32、128 词元时分别选出 $k=1,4$。本次抽取中动作相同，无法分辨收缩的额外收益。开发固定策略选 $k=0$，置信度选阈值 0.3。若计入开发搜索，这两个基线的总耗时分别是 \DevFixedCharged{} 和 \DevConfCharged{} 秒。本地固定和本地置信度同样可访问八条校准提示，各评估 40 次（表~\ref{tab:core}）。开发集的反例中，$k$ 从 0 增至 8，每轮提交从 1.00 增至 2.13，但同样生成 128 个词元的时间从 86.65 增至 130.31 秒。}
+
+\begin{table}[tb]\centering
+\caption{\B{Length-specific totals at 16 requests per subgroup, with full setup charged (s).}{各长度子流 16 条请求、独立计入全部费用时的总耗时（秒）。}}\label{tab:length}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}\toprule
+\B{Substream}{子流}&\B{Greedy}{贪心}&\B{Shrink}{收缩}&\B{95\% CI for $\Delta$}{差的 95\% 区间}\\\midrule
+\LengthRows
+\bottomrule\end{tabular}
+\end{table}
+\B{Each marginal length group contains 16 documents, and each joint input/output shape contains eight. Their measured endpoints did not recoup the fee (Table~\ref{tab:length}). On the same first eight documents the service difference was \SensKV{}, \SensOff{} and \SensLoad{} seconds under natural-load caching, full recomputation and two extra workers, respectively. The loaded condition's interval \LoadCI{} includes zero. The system CPU utilization snapshot at the end of the length sweep was 100\%. Temporal load changes limit between-condition comparisons.}
+{每个单维长度组有 16 篇文档，每种输入与输出组合有八篇。各组实测端点均未抵消费用（表~\ref{tab:length}）。相同前八篇在自然负载缓存、完整重算及额外两进程条件下的服务时间差分别为 \SensKV{}、\SensOff{}、\SensLoad{} 秒。额外施压条件的区间 \LoadCI{} 跨零。草稿长度搜索结束时的系统 CPU 利用率快照为 100\%。自然负载随时段变化，限制了条件间比较。}
+
+\subsection{\B{Correctness and numerical boundaries}{正确性及数值边界}}
+\B{On a three-token alphabet, \RoundCount{} one-round and \GenCount{} complete adaptive cases passed. All \PreChecks{} distinct action/document/condition checks and all \TimedChecks{} timed requests matched target-only generation, including the reason for stopping. The primary requests all reached their length caps. All \ForcedChecks{} controlled real-weight stop tests passed. Across \NumPos{} fixed target prefixes, cached serial and uncached block predictions differed at zero FP32 and one BF16 position. At output position eight in the input/output tutorial, BF16 chose IDs 89 and 1344, each with a unique maximum. Serial FP32 and serial BF16 differed at seven positions.}
+{三元词表的 \RoundCount{} 次一轮和 \GenCount{} 次完整自适应生成检验均通过。全部 \PreChecks{} 个不同动作／文档／条件检查与 \TimedChecks{} 次计时请求均匹配纯目标生成，包括终止原因。主要条件请求均达到各自的长度上限。使用真实权重及受控停止词元的 \ForcedChecks{} 个用例均通过。在 \NumPos{} 个固定目标前缀，带缓存逐步与关缓存整块预测在 FP32 有零处、在 BF16 有一处不同。输入输出教程第八个位置的 BF16 预测分别为 ID 89 与 1344，两次最大值各自唯一。逐步 FP32 与逐步 BF16 在七处不同。}
+
+\subsection{\B{Clean-environment rerun}{干净环境复跑}}
+\input{generated/replication}
+
+\section{\B{Limitations}{局限}}
+\B{This is a one-device, one-pair study of short public continuations and resident weights. A document is the sampling unit. The historical intervals condition on one fitted table and measured costs; they do not span the uncertainty in new calibration samples or machines. Four documents per eight-way cell limit subgroup precision, especially for p95. A cached fixed $k=0$ baseline and plain greedy use the same model calls, yet their original service totals differed by 11.45 seconds. Method rotation reduces ordering bias without supplying independent machine sessions.}
+{本研究限于一台设备、一对已驻留模型和公开文本的短续写。重采样单位是文档。原实验的区间条件于一次拟合与实测费用，未覆盖重新抽校准样本或更换机器的变异。八格各四篇文档限制了分组精度，尤其对 p95。开发固定 $k=0$ 和纯贪心执行相同模型调用，但原实验服务时间仍相差 11.45 秒。轮换次序可降低顺序偏差，无法替代独立机器时段。}
+
+\section{\B{Conclusion and availability}{结论与复现}}
+\B{On the registered grid, savings during service did not repay the original device calibration. The longest separately tested marginal substream has 16 requests. Beyond the measured range the crossing is undetermined. Independent calibration draws at matched load and physically longer streams would distinguish a costly search from an unstable service advantage. Source, pinned inputs, raw timings, plotting code, and checked Lean proofs accompany this report in the \href{https://github.com/111jc/07-speculative-payback}{companion repository}.}
+{在登记网格上，服务阶段的节省未能抵消原实验设备校准。各长度子流单独实测至 16 条。更大服务量的回本点仍待测量。控制负载、重复独立校准并实际延长服务流，可以区分搜索成本偏高和服务优势不稳定两种解释。\href{https://github.com/111jc/07-speculative-payback}{配套仓库}提供源码、固定输入清单、原始计时、制表绘图脚本及已核验的 Lean 证明。}
+
+\section*{\B{Contributions and AI assistance}{贡献与 AI 使用}}
+\B{Jiacong Liang specified the research question, requested the protocol and authorized public release. OpenAI Codex assisted with implementation, Lean proof construction, execution, analysis, drafting, translation and audit. This release is a research report with a software reproduction package.}
+{梁家聪提出研究问题与执行要求，授权公开本成果。OpenAI Codex 协助实现、构建 Lean 证明、运行实验、分析、起草、翻译和复核。本版本按研究报告及软件复现包发布。}
+\ifChinese\IEEEtriggeratref{11}\else\IEEEtriggeratref{8}\fi
+\bibliographystyle{IEEEtran}
+\bibliography{references}

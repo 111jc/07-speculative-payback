@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.pdf binary
 data/models.lock.json -text
 evidence/hardware.json -text
 evidence/axioms.txt -text

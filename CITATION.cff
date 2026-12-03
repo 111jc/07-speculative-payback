@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this reproducibility package, please cite this version."
+title: "Does Device Calibration Pay Back in Greedy Speculative Decoding? Reproduction Package"
+type: software
+authors:
+  - family-names: Liang
+    given-names: Jiacong
+date-released: "2026-12-03"
+version: "1.0.0"
+license: MIT
+repository-code: https://github.com/111jc/07-speculative-payback
+abstract: "Bilingual research report and reproducibility package for greedy speculative decoding with Pythia-70M/410M on one CPU. Includes raw timings, equal-budget baselines, a clean-environment rerun, pinned inputs, and Lean 4 proofs. By Jiacong Liang (梁家聪). Code and Lean proofs are MIT. Manuscripts and original figures and tables are CC BY 4.0. Third-party material retains its original terms."
+keywords:
+  - speculative decoding
+  - calibration cost
+  - greedy inference
+  - Lean 4
+preferred-citation:
+  type: report
+  title: "Does Device Calibration Pay Back in Greedy Speculative Decoding?"
+  authors:
+    - family-names: Liang
+      given-names: Jiacong
+  year: 2026
+  version: "1.0.0"
+  url: https://github.com/111jc/07-speculative-payback/releases/tag/v1.0.0

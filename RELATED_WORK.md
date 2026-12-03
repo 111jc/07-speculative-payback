@@ -13,4 +13,12 @@
 
 Pythia 作者提供不同训练轨迹与修订。本仓库锁定常规非去重 70M/410M 上传提交，独立检查实际分词器和输出空间。 [作者仓库](https://github.com/EleutherAI/pythia) · [70M](https://huggingface.co/EleutherAI/pythia-70m) · [410M](https://huggingface.co/EleutherAI/pythia-410m)
 
+## 2026-12-03 终审核对
+
+|工作|与本稿最接近的证据|本稿实际检验项|
+|---|---|---|
+|Fonał，v2|Apple M2 Pro 上按草稿长度和任务估计达到原吞吐所需的接受率。|累计请求数和实测部署搜索费。 [v2](https://arxiv.org/html/2604.16368v2) · [MLX-LM 实现](https://github.com/krzysiekfonal/mlx-lm/tree/feature/slem-with-context-aware)|
+|Chordiya，2026|同词表投机、贪心差分及消费级后端减速。|固定模型和精度下的调参费、长度子流与有限服务量。 [一手论文](https://arxiv.org/abs/2607.17283)|
+|Liang、Wen、Yang，2026-11-30|把后续收益及即时在线训练成本换算成输出 token，在并发 GPU 服务中决定何时更新草稿。论文同时区分真实服务实验和仿真。|固定权重、一次性设备计时、8 条校准、串行服务秒数。本文承认负载依赖的成本回收已有近作。 [一手论文，§3.4–5](https://arxiv.org/html/2612.00081v1)|
+
 引用链也在论文正文中核对。BanditSpec 的方法部分从 Leviathan 与 Chen 的并行验证出发，附录 B 单独讨论 SpecDec++ 的训练头和可选配置范围。 [BanditSpec 正文及附录](https://arxiv.org/html/2505.15141v1) · [Chen 等的基础工作](https://arxiv.org/abs/2302.01318)

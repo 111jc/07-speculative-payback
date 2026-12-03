@@ -1,0 +1,18 @@
+{
+  "title": "Does Device Calibration Pay Back in Greedy Speculative Decoding? Reproduction Package",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Liang, Jiacong"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "mit",
+  "description": "<p>Bilingual research report and reproducibility package for greedy speculative decoding with Pythia-70M/410M on one CPU. Includes raw timings, equal-budget baselines, a clean-environment rerun, pinned inputs, and Lean 4 proofs. By Jiacong Liang (梁家聪). Code and Lean proofs are MIT. Manuscripts and original figures and tables are CC BY 4.0. Third-party material retains its original terms.</p><p>Chinese report title: 贪心投机解码的设备校准何时回本？</p>",
+  "keywords": [
+    "speculative decoding",
+    "calibration cost",
+    "greedy inference",
+    "Lean 4"
+  ]
+}

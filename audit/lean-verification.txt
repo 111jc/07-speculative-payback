@@ -1,0 +1,10 @@
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+ℹ [2/3] Replayed Payback
+info: .\.\.\.\Payback.lean:121:0: 'Payback.round_prefix' depends on axioms: [propext]
+info: .\.\.\.\Payback.lean:122:0: 'Payback.finite_eq' depends on axioms: [propext]
+info: .\.\.\.\Payback.lean:123:0: 'Payback.trace_eq' depends on axioms: [propext]
+Build completed successfully.
+'Payback.round_prefix' depends on axioms: [propext]
+'Payback.finite_eq' depends on axioms: [propext]
+'Payback.trace_eq' depends on axioms: [propext]
+Source scan: no sorry, admit, custom axiom, unsafe, or native_decide.

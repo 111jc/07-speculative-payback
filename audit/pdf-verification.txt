@@ -1,0 +1,17 @@
+IEEEtran conference double columns, Tectonic 0.17.0+20260731, IEEEtran.bst 1.14.
+Shared bibliography, equations, empirical tables and figure.
+en: 4 pages, US Letter. Title and author metadata and visible author text verified. SHA-256 385be74d90d0a59f058f1d8bad3bb66bd463c497dc8845978d07b811b032f10a
+en: 22 shared numeric anchors, 13 numbered citations, 6 numbered formulas/tables/figure references verified.
+en: embedded fonts CMMI10, CMMI7, CMMI8, CMMI9, CMR10, CMR7, CMR8, CMR9, CMSY10, CMSY7, CMSY8, LMMono10-Regular, TeXGyreTermes-Bold, TeXGyreTermes-BoldItalic, TeXGyreTermes-Italic, TeXGyreTermes-Regular. No missing glyph or unresolved reference warning.
+zh: 3 pages, US Letter. Title and author metadata and visible author text verified. SHA-256 a47609e5a18dacaf061aa7686893b674efe84d82dd867d57191b5893ba899fa4
+zh: 22 shared numeric anchors, 13 numbered citations, 6 numbered formulas/tables/figure references verified.
+zh: embedded fonts CMMI10, CMMI7, CMMI8, CMMI9, CMR10, CMR7, CMR8, CMR9, CMSY10, CMSY7, CMSY8, FandolKai-Regular, FandolSong-Bold, FandolSong-Regular, LMMono10-Regular, TeXGyreTermes-Bold, TeXGyreTermes-Italic, TeXGyreTermes-Regular. No missing glyph or unresolved reference warning.
+All seven pages visually checked after Poppler rendering at 130 dpi.
+EN p1: title, abstract, formulas (1) and (2), two columns.
+EN p2: complete theorem with hypotheses, table I, design, quality and rerun.
+EN p3: shared figure, tables II and III, limitations, conclusion and AI disclosure.
+EN p4: numbered bibliography [1]-[13] across two columns.
+ZH p1: Chinese title and abstract, two formulas, theorem and embedded CJK text.
+ZH p2: table I, results, rerun, conclusions and bibliography [1]-[8].
+ZH p3: shared figure, tables II and III, bibliography [9]-[13].
+The English typesetter noted two underfull lines. Footers, figure panels, labels and text were legible without clipping.

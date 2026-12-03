@@ -1,0 +1,32 @@
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\ifChinese
+  \usepackage{xeCJK}
+  \IfFileExists{FandolSong-Regular.otf}{%
+    \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf,SmallCapsFont=FandolSong-Regular.otf]
+    \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}{%
+    \IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei]\setCJKsansfont{SimHei}}{%
+    \setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}}
+  \renewcommand{\abstractname}{摘要}
+  \renewcommand{\IEEEkeywordsname}{关键词}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+\fi
+\usepackage{amsmath,amssymb,booktabs,graphicx,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\newcommand{\B}[2]{\ifChinese#2\else#1\fi}
+\newcommand{\ms}{\mathrm}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\citetrace}{\textit{trace\_eq}}
+\newcommand{\UnitS}{\B{s}{秒}}
+\newcommand{\titleEN}{Does Device Calibration Pay Back in Greedy Speculative Decoding?}
+\newcommand{\titleZH}{贪心投机解码的设备校准何时回本？}
+\hypersetup{pdftitle={\B{\titleEN}{\titleZH}},pdfauthor={\B{Jiacong Liang}{梁家聪}},
+  pdfsubject={\B{Research report accompanying software v1.0.0}{软件 v1.0.0 随附研究报告}}}
+\input{generated/values}
+\input{generated/grid-rows}
+\input{generated/core-rows}
+\input{generated/length-rows}
+\pagestyle{plain}
+\raggedbottom
